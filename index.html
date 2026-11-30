@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>Конференция — Forum LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="/"><span class="brand-mark">F</span><span>FORUM<span class="brand-muted">LIVE</span></span></a>
+    <a class="admin-link" href="/admin">Ұйымдастырушыға <span>↗</span></a>
+  </header>
+
+  <main class="wrap main-grid">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> LIVE ҚАТЫСУШЫЛАР ЖҮЙЕСІ</div>
+      <h1>Бір орта.<br><span>Алты команда.</span></h1>
+      <p class="hero-copy">Мұғалімдер форумына қош келдіңіз! Тіркеліп, өз тобыңызды бірден анықтаңыз.</p>
+      <div class="stats-row">
+        <div class="stat-card"><strong id="totalCount">0</strong><span>Қатысушы</span></div>
+        <div class="stat-card"><strong>06</strong><span>Команда</span></div>
+        <div class="stat-card"><strong>LIVE</strong><span>Жаңарту</span></div>
+      </div>
+      <div class="group-preview">
+        <div class="section-kicker">ФОРУМ КОМАНДАЛАРЫ</div>
+        <div class="group-pills" id="groupPills">
+          <span class="group-pill c1">01 · 1-ТОП <b>0</b></span>
+          <span class="group-pill c2">02 · 2-ТОП <b>0</b></span>
+          <span class="group-pill c3">03 · 3-ТОП <b>0</b></span>
+          <span class="group-pill c4">04 · 4-ТОП <b>0</b></span>
+          <span class="group-pill c5">05 · 5-ТОП <b>0</b></span>
+          <span class="group-pill c6">06 · 6-ТОП <b>0</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-panel panel">
+      <div class="panel-top"><span class="panel-icon">✦</span><span class="panel-tag">ҚАТЫСУШЫ ФОРМАСЫ</span></div>
+      <h2>Форумға тіркелу</h2>
+      <p class="muted">Төмендегі мәліметтерді толтырыңыз.</p>
+      <form id="registerForm">
+        <label for="fullName">Аты-жөніңіз <i>*</i></label>
+        <input id="fullName" name="fullName" autocomplete="name" placeholder="Мысалы: Айдана Ермекова" maxlength="100" required>
+        <label for="school">Қай мектептенсіз? <i>*</i></label>
+        <input id="school" name="school" placeholder="Мектеп атауын енгізіңіз" maxlength="140" required>
+        <button class="primary-btn" id="submitBtn" type="submit">Тіркелу <span>→</span></button>
+        <div class="form-note">* Екі өрісті де толтыру міндетті</div>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div id="resultCard" class="result-card hidden">
+        <div class="success-mark">✓</div>
+        <div class="result-label">СІЗ СӘТТІ ТІРКЕЛДІҢІЗ</div>
+        <h3 id="resultName"></h3>
+        <p id="resultSchool" class="muted"></p>
+        <div class="assigned-group"><span>СІЗДІҢ ТОБЫҢЫЗ</span><strong id="resultGroup">1-ТОП</strong></div>
+        <button class="text-btn" id="editBtn" type="button">Мәліметті өзгерту</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><span>FORUM LIVE</span><span>Мұғалімдер конференциясы · 2026</span></footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

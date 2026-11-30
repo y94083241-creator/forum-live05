@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>Ұйымдастырушы панелі — Forum LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="/"><span class="brand-mark">F</span><span>FORUM<span class="brand-muted">LIVE</span></span></a>
+    <a class="admin-link" href="/">← Қатысушы беті</a>
+  </header>
+  <main class="wrap admin-main">
+    <div class="admin-heading"><div><div class="eyebrow"><span class="live-dot"></span> БАСҚАРУ ОРТАЛЫҒЫ</div><h1>Ұйымдастырушы <span>панелі</span></h1><p class="muted">Қатысушыларды бақылау және алты топты басқару.</p></div><div class="live-badge"><span class="live-dot"></span> LIVE ЖҮЙЕ</div></div>
+
+    <section id="loginPanel" class="panel login-panel">
+      <div class="panel-icon">⌑</div><h2>Әкімші ретінде кіру</h2><p class="muted">Жалғастыру үшін ұйымдастырушы құпиясөзін енгізіңіз.</p>
+      <form id="loginForm"><label for="password">Құпиясөз</label><input id="password" type="password" autocomplete="current-password" placeholder="Құпиясөзді енгізіңіз" required><button class="primary-btn" type="submit">Кіру <span>→</span></button><div id="loginError" class="message"></div></form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="dashboard-actions">
+        <button class="action-btn" id="shuffleBtn">↻ Топтарды қайта бөлу</button>
+        <button class="action-btn secondary" id="exportBtn">↓ CSV жүктеу</button>
+        <button class="action-btn danger" id="resetBtn">Тізімді тазалау</button>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-card"><span>БАРЛЫҚ ҚАТЫСУШЫ</span><strong id="adminTotal">0</strong><small>Тіркелген адам</small></div>
+        <div class="overview-card"><span>ТОП САНЫ</span><strong>06</strong><small>Автоматты бөлу</small></div>
+        <div class="overview-card"><span>ЖҮЙЕ КҮЙІ</span><strong class="online">LIVE</strong><small>Нақты уақытта жаңарады</small></div>
+      </div>
+      <div class="admin-columns">
+        <section class="panel qr-panel"><div class="section-head"><div><div class="section-kicker">ТІРКЕЛУГЕ АРНАЛҒАН</div><h2>QR-код</h2></div><span class="qr-tag">SCAN ME</span></div><img id="qrImage" src="/api/qr" alt="Қатысушыларға арналған QR код"><p class="muted">Телефон камерасымен сканерлеп, тіркелу парағын ашыңыз.</p><a class="open-site" href="/" target="_blank" rel="noreferrer">Сайтты ашу ↗</a></section>
+        <section class="panel groups-panel"><div class="section-head"><div><div class="section-kicker">ҚАТЫСУШЫЛАР БӨЛІНІСІ</div><h2>Топтар құрамы</h2></div><span class="count-tag" id="groupTotal">0 адам</span></div><div id="groupBars" class="group-bars"></div></section>
+      </div>
+      <section class="panel participants-panel"><div class="section-head participant-head"><div><div class="section-kicker">ТІРКЕЛГЕНДЕР</div><h2>Қатысушылар тізімі</h2></div><input id="searchInput" class="search-input" placeholder="Аты-жөні немесе мектеп..." aria-label="Қатысушыларды іздеу"></div><div class="table-wrap"><table><thead><tr><th>№</th><th>АТЫ-ЖӨНІ</th><th>МЕКТЕБІ</th><th>ТОБЫ</th><th>ТІРКЕЛГЕН УАҚЫТЫ</th></tr></thead><tbody id="participantRows"><tr><td colspan="5" class="empty-row">Әзірге қатысушылар жоқ.</td></tr></tbody></table></div></section>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <footer class="wrap footer"><span>FORUM LIVE · ADMIN</span><span>Мұғалімдер конференциясы · 2026</span></footer>
+  <script src="/socket.io/socket.io.js"></script><script src="/admin.js"></script>
+</body>
+</html>
